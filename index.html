@@ -6,55 +6,397 @@
   <title>Shopi-lly</title>
   <link rel="manifest" href="manifest.json" />
   <style>
+    :root {
+      --rust: #8f360c;
+      --rust-dark: #6f2706;
+      --cream: #fbf6f0;
+      --soft-tan: #f5e6d8;
+      --yellow-btn: #f3dc76;
+      --ink: #1b1817;
+      --muted: #5c534e;
+      --border: #e6d8cc;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #fdf8f5;
-      color: #2b140a;
+      background: var(--cream);
+      color: var(--ink);
     }
+
+    /* Sticky Header */
     header {
-      background: #7A3418;
-      color: #ffffff;
-      padding: 16px;
-      text-align: center;
-      font-size: 22px;
-      font-weight: bold;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      padding: 16px;
-    }
-    .card {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background: #ffffff;
-      border: 1px solid #f0d7c8;
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
+      border-bottom: 1px solid var(--border);
     }
-    .card img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 8px;
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
     }
-    .price {
-      color: #7A3418;
-      font-weight: bold;
-      margin: 8px 0 12px;
-      font-size: 16px;
-    }
-    .btn {
-      display: inline-block;
-      background: #E59A6C;
-      color: #2b140a;
-      border: none;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
       font-weight: bold;
-      padding: 10px 16px;
-      border-radius: 8px;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--soft-tan);
+      color: var(--rust);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 15px;
+      font-weight: bold;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border: 1px solid #d8cdc3;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: #fff;
+      min-width: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      padding: 4px 6px;
+      color: var(--ink);
+    }
+
+    .bag-count {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: var(--rust);
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 999px;
+      padding: 1px 5px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 20px;
+      padding: 6px 16px 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-tabs button {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-tabs button.active {
+      color: var(--rust);
+      border-bottom: 2px solid var(--rust);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #b85319 0%, #6b2507 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    .hero-btn {
+      background: var(--yellow-btn);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--rust);
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Categories */
+    .cat-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .cat-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 175px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cat-card.active {
+      border-color: var(--rust);
+      background: #fff7f1;
+    }
+
+    .cat-card img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cat-card span {
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.25;
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f3ece6;
+    }
+
+    .prod-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin: 8px 0 4px;
+    }
+
+    .prod-price {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--rust);
+      margin-bottom: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-rust {
+      background: var(--rust);
+      color: #ffffff;
+    }
+
+    .btn-light {
+      background: var(--soft-tan);
+      color: var(--ink);
+    }
+
+    /* Bag & Contact Views */
+    .empty-box {
+      background: #ffffff;
+      border: 1.5px dashed #d8c8ba;
+      border-radius: 16px;
+      padding: 44px 20px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .empty-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .pill-rust {
+      background: var(--rust);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .bag-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-card {
+      padding: 10px 0 24px;
+    }
+
+    .contact-card h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .contact-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--soft-tan);
+      padding: 24px 18px;
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .footer-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin: 14px 0 8px;
+    }
+
+    .footer-links button, .footer-links a {
+      display: block;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
     }
 
     /* In-App Order Modal */
@@ -68,42 +410,46 @@
       padding: 16px;
       z-index: 999;
     }
+
     .modal-box {
       background: #ffffff;
       width: 100%;
-      max-width: 380px;
-      border-radius: 12px;
+      max-width: 390px;
+      border-radius: 14px;
       padding: 18px;
-      box-sizing: border-box;
     }
+
     .modal-box h3 {
       margin: 0 0 6px;
-      color: #7A3418;
+      color: var(--rust);
     }
+
     .selected-item {
-      background: #fdf8f5;
-      border: 1px solid #f0d7c8;
+      background: var(--cream);
+      border: 1px solid var(--border);
       padding: 8px 10px;
       border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 12px;
+      font-size: 13px;
       font-weight: bold;
+      margin-bottom: 12px;
     }
+
     .modal-box input, .modal-box textarea {
       width: 100%;
       padding: 10px;
       margin-bottom: 10px;
-      border: 1px solid #d4b8a8;
+      border: 1px solid #d5c5b8;
       border-radius: 8px;
       font-size: 14px;
-      box-sizing: border-box;
       font-family: Arial, sans-serif;
     }
+
     .modal-actions {
       display: flex;
       gap: 10px;
       justify-content: flex-end;
     }
+
     .cancel-btn {
       background: #eee;
       color: #333;
@@ -113,33 +459,110 @@
       font-weight: bold;
       cursor: pointer;
     }
+
     #statusMsg {
       margin-top: 10px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
   </style>
 </head>
 <body>
-  <header>Shopi-lly</header>
+  <header>
+    <div class="top-bar">
+      <div class="brand" onclick="switchTab('home')">
+        <div class="logo-badge">S</div>
+        <span>Shopi-lly</span>
+      </div>
 
-  <div class="grid">
-    <div class="card">
-      <img src="https://via.placeholder.com/300x200?text=Product+1" alt="Product 1" />
-      <h3>Sample Product 1</h3>
-      <div class="price">Rs. 1,499</div>
-      <button class="btn" onclick="openOrder('Sample Product 1', 'Rs. 1,499')">Order Now</button>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search" oninput="renderProducts()" />
+      </div>
+
+      <button class="icon-btn" onclick="switchTab('home')" title="Store">👤</button>
+      <button class="icon-btn" onclick="switchTab('bag')" title="Your Bag">
+        🛍️
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
     </div>
 
-    <div class="card">
-      <img src="https://via.placeholder.com/300x200?text=Product+2" alt="Product 2" />
-      <h3>Sample Product 2</h3>
-      <div class="price">Rs. 1,999</div>
-      <button class="btn" onclick="openOrder('Sample Product 2', 'Rs. 1,999')">Order Now</button>
+    <div class="nav-tabs">
+      <button id="tab-home" class="active" onclick="switchTab('home')">Home</button>
+      <button id="tab-shop" onclick="goShop()">Shop</button>
+      <button id="tab-contact" onclick="switchTab('contact')">Contact</button>
     </div>
-  </div>
+  </header>
 
-  <!-- Order Popup -->
+  <!-- HOME & SHOP VIEW -->
+  <main class="container" id="view-home">
+    <section class="hero">
+      <h1>Shopi-lly 🛍️</h1>
+      <p>Shop Smart with Shopi-lly</p>
+      <button class="hero-btn" onclick="goShop()">Shop now →</button>
+    </section>
+
+    <div class="section-head">
+      <h2>Shop by category</h2>
+      <button class="link-btn" onclick="selectCategory('All')">View all →</button>
+    </div>
+
+    <div class="cat-row">
+      <button class="cat-card" id="cat-Women's Unstitched" onclick="selectCategory('Women\'s Unstitched')">
+        <img src="https://via.placeholder.com/100x100?text=Suit" alt="Women's Unstitched" />
+        <span>Women's Unstitched</span>
+      </button>
+
+      <button class="cat-card" id="cat-Electronic Accessories" onclick="selectCategory('Electronic Accessories')">
+        <img src="https://via.placeholder.com/100x100?text=Buds" alt="Electronic Accessories" />
+        <span>Electronic Accessories</span>
+      </button>
+    </div>
+
+    <div class="section-head" id="productsSection">
+      <h2 id="productsHeading">All products</h2>
+      <button class="link-btn" onclick="selectCategory('All')">View all →</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- BAG VIEW -->
+  <main class="container" id="view-bag" style="display:none;">
+    <h1 style="margin:6px 0 14px; font-size:26px;">Your bag</h1>
+    <div id="bagContent"></div>
+  </main>
+
+  <!-- CONTACT VIEW -->
+  <main class="container" id="view-contact" style="display:none;">
+    <div class="contact-card">
+      <h1>Contact us</h1>
+      <p>Questions about a product or your order? Message us on WhatsApp and we'll reply as quickly as we can.</p>
+      <a class="pill-rust" href="https://wa.me/923418097023" target="_blank">
+        💬 Message us on WhatsApp
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">Shopi-lly 🛍️</div>
+      <div class="footer-sub">Shop Smart with Shopi-lly</div>
+
+      <div class="footer-title">HELP</div>
+      <div class="footer-links">
+        <button onclick="switchTab('contact')">Delivery</button>
+        <button onclick="switchTab('contact')">Returns</button>
+        <button onclick="switchTab('contact')">Contact</button>
+      </div>
+
+      <div class="footer-title">TALK TO US</div>
+      <div class="footer-links">
+        <a href="https://wa.me/923418097023" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IN-APP ORDER MODAL -->
   <div class="modal-bg" id="orderModal">
     <div class="modal-box">
       <h3>Order Details</h3>
@@ -153,7 +576,7 @@
 
         <div class="modal-actions">
           <button type="button" class="cancel-btn" onclick="closeOrder()">Band Karein</button>
-          <button type="submit" class="btn" id="submitBtn">Order Bhejein</button>
+          <button type="submit" class="btn-sm btn-rust" id="submitBtn">Order Bhejein</button>
         </div>
         <div id="statusMsg"></div>
       </form>
@@ -162,64 +585,68 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIhM8hcCW_6bTHXrBExFZ3ki0bwc_30V_3srl39CvmSHtoYwAVfQMiIxeRK3v8jq0RyQ/exec";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Wireless Earbuds Pro",
+        price: "Rs. 1,899",
+        priceNum: 1899,
+        category: "Electronic Accessories",
+        img: "https://via.placeholder.com/300x220?text=Earbuds"
+      },
+      {
+        id: 2,
+        name: "Embroidered Festive Suit",
+        price: "Rs. 2,999",
+        priceNum: 2999,
+        category: "Women's Unstitched",
+        img: "https://via.placeholder.com/300x220?text=Unstitched+Suit"
+      }
+    ];
+
+    let activeCategory = "All";
+    let bag = [];
     let currentProduct = "";
     let currentPrice = "";
 
-    function openOrder(product, price) {
-      currentProduct = product;
-      currentPrice = price;
-      document.getElementById("selectedProductText").innerText = product + " — " + price;
-      document.getElementById("statusMsg").innerText = "";
-      document.getElementById("orderModal").style.display = "flex";
+    function switchTab(tab) {
+      document.getElementById("view-home").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("view-bag").style.display = tab === "bag" ? "block" : "none";
+      document.getElementById("view-contact").style.display = tab === "contact" ? "block" : "none";
+
+      document.getElementById("tab-home").classList.toggle("active", tab === "home");
+      document.getElementById("tab-shop").classList.toggle("active", false);
+      document.getElementById("tab-contact").classList.toggle("active", tab === "contact");
+
+      if (tab === "bag") renderBag();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function closeOrder() {
-      document.getElementById("orderModal").style.display = "none";
+    function goShop() {
+      switchTab("home");
+      document.getElementById("tab-shop").classList.add("active");
+      document.getElementById("tab-home").classList.remove("active");
+      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    document.getElementById("orderForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submitBtn");
-      const status = document.getElementById("statusMsg");
-
-      const payload = {
-        product: currentProduct,
-        price: currentPrice,
-        name: document.getElementById("custName").value.trim(),
-        phone: document.getElementById("custPhone").value.trim(),
-        city: document.getElementById("custCity").value.trim(),
-        address: document.getElementById("custAddress").value.trim()
-      };
-
-      btn.disabled = true;
-      btn.innerText = "Bhej rahe hain...";
-      status.style.color = "#7A3418";
-      status.innerText = "Thora intezar karein...";
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        status.style.color = "green";
-        status.innerText = "Shukriya! Aapka order darj ho gaya hai.";
-        document.getElementById("orderForm").reset();
-
-        setTimeout(() => {
-          closeOrder();
-          btn.disabled = false;
-          btn.innerText = "Order Bhejein";
-        }, 1200);
-      } catch (err) {
-        status.style.color = "red";
-        status.innerText = "Masla aaya, dobara koshish karein.";
-        btn.disabled = false;
-        btn.innerText = "Order Bhejein";
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-card").forEach(el => el.classList.remove("active"));
+      if (cat !== "All") {
+        const activeEl = document.getElementById("cat-" + cat);
+        if (activeEl) activeEl.classList.add("active");
+        document.getElementById("productsHeading").innerText = cat;
+      } else {
+        document.getElementById("productsHeading").innerText = "All products";
       }
-    });
-  </script>
-</body>
-</html>
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productGrid");
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category ===
+    
