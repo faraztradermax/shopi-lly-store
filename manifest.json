@@ -1,0 +1,22 @@
+{
+  "name": "Shopi-lly",
+  "short_name": "Shopi-lly",
+  "description": "Shopi-lly online store for easy ordering.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7A3418",
+  "theme_color": "#7A3418",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/7A3418/E59A6C?text=SL",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/7A3418/E59A6C?text=SL",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
