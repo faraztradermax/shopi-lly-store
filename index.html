@@ -3,40 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=https://shopillypk.incart.pk/" />
-  <title>Shopi-lly</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3c1b09" />
+  <title>Offline - Shopi-lly</title>
   <style>
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       min-height: 100vh;
+      background-color: #3c1b09;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: Arial, sans-serif;
-      background: #fbf6f0;
-      color: #1b1817;
+      padding: 16px;
       text-align: center;
-      padding: 20px;
     }
-    a {
-      color: #8f360c;
+    .offline-img {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .retry-btn {
+      margin-top: 18px;
+      background: #f3dc76;
+      color: #1b1817;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 14px;
       font-weight: bold;
-      text-decoration: none;
+      cursor: pointer;
     }
   </style>
-  <script>
-    try {
-      window.top.location.replace("https://shopillypk.incart.pk/");
-    } catch (e) {
-      window.location.replace("https://shopillypk.incart.pk/");
-    }
-  </script>
 </head>
 <body>
-  <div>
-    <p>Opening Shopi-lly...</p>
-    <p><a href="https://shopillypk.incart.pk/" target="_top">Tap here if not redirected</a></p>
-  </div>
+  <img class="offline-img" src="1796109814357~2.jpg" alt="Oh No, You're Offline - Shopi-lly" />
+  <button class="retry-btn" onclick="location.reload()">Try Again</button>
 </body>
 </html>
