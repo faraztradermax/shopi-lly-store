@@ -49,10 +49,74 @@
       display: inline-block;
       background: #E59A6C;
       color: #2b140a;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       font-weight: bold;
       padding: 10px 16px;
       border-radius: 8px;
+      font-size: 15px;
+    }
+
+    /* In-App Order Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 12px;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+    .modal-box h3 {
+      margin: 0 0 6px;
+      color: #7A3418;
+    }
+    .selected-item {
+      background: #fdf8f5;
+      border: 1px solid #f0d7c8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+    .modal-box input, .modal-box textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #d4b8a8;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .cancel-btn {
+      background: #eee;
+      color: #333;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #statusMsg {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -64,15 +128,98 @@
       <img src="https://via.placeholder.com/300x200?text=Product+1" alt="Product 1" />
       <h3>Sample Product 1</h3>
       <div class="price">Rs. 1,499</div>
-      <a class="btn" href="https://forms.gle/M6bKfLQQwSsTv9HN9" target="_blank">Order Now</a>
+      <button class="btn" onclick="openOrder('Sample Product 1', 'Rs. 1,499')">Order Now</button>
     </div>
 
     <div class="card">
       <img src="https://via.placeholder.com/300x200?text=Product+2" alt="Product 2" />
       <h3>Sample Product 2</h3>
       <div class="price">Rs. 1,999</div>
-      <a class="btn" href="https://forms.gle/M6bKfLQQwSsTv9HN9" target="_blank">Order Now</a>
+      <button class="btn" onclick="openOrder('Sample Product 2', 'Rs. 1,999')">Order Now</button>
     </div>
   </div>
+
+  <!-- Order Popup -->
+  <div class="modal-bg" id="orderModal">
+    <div class="modal-box">
+      <h3>Order Details</h3>
+      <div class="selected-item" id="selectedProductText"></div>
+
+      <form id="orderForm">
+        <input type="text" id="custName" placeholder="Apna Naam" required />
+        <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number" required />
+        <input type="text" id="custCity" placeholder="Shehar (City)" required />
+        <textarea id="custAddress" rows="3" placeholder="Mukammal Address" required></textarea>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" onclick="closeOrder()">Band Karein</button>
+          <button type="submit" class="btn" id="submitBtn">Order Bhejein</button>
+        </div>
+        <div id="statusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIhM8hcCW_6bTHXrBExFZ3ki0bwc_30V_3srl39CvmSHtoYwAVfQMiIxeRK3v8jq0RyQ/exec";
+    let currentProduct = "";
+    let currentPrice = "";
+
+    function openOrder(product, price) {
+      currentProduct = product;
+      currentPrice = price;
+      document.getElementById("selectedProductText").innerText = product + " — " + price;
+      document.getElementById("statusMsg").innerText = "";
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    function closeOrder() {
+      document.getElementById("orderModal").style.display = "none";
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("statusMsg");
+
+      const payload = {
+        product: currentProduct,
+        price: currentPrice,
+        name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        city: document.getElementById("custCity").value.trim(),
+        address: document.getElementById("custAddress").value.trim()
+      };
+
+      btn.disabled = true;
+      btn.innerText = "Bhej rahe hain...";
+      status.style.color = "#7A3418";
+      status.innerText = "Thora intezar karein...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        status.style.color = "green";
+        status.innerText = "Shukriya! Aapka order darj ho gaya hai.";
+        document.getElementById("orderForm").reset();
+
+        setTimeout(() => {
+          closeOrder();
+          btn.disabled = false;
+          btn.innerText = "Order Bhejein";
+        }, 1200);
+      } catch (err) {
+        status.style.color = "red";
+        status.innerText = "Masla aaya, dobara koshish karein.";
+        btn.disabled = false;
+        btn.innerText = "Order Bhejein";
+      }
+    });
+  </script>
 </body>
-</html> 
+</html>
