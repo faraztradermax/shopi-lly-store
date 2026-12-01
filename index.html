@@ -26,13 +26,17 @@
     }
   </style>
   <script>
-    window.location.replace("https://shopillypk.incart.pk/");
+    try {
+      window.top.location.replace("https://shopillypk.incart.pk/");
+    } catch (e) {
+      window.location.replace("https://shopillypk.incart.pk/");
+    }
   </script>
 </head>
 <body>
   <div>
     <p>Opening Shopi-lly...</p>
-    <p><a href="https://shopillypk.incart.pk/">Tap here if not redirected</a></p>
+    <p><a href="https://shopillypk.incart.pk/" target="_top">Tap here if not redirected</a></p>
   </div>
 </body>
 </html>
