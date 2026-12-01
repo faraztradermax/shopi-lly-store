@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="0; url=https://shopillypk.incart.pk/" />
   <title>Shopi-lly</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="launchericon-512x512.png" />
@@ -14,40 +15,22 @@
       align-items: center;
       justify-content: center;
       font-family: Arial, sans-serif;
-      background: #3c1b09;
-      color: #ffffff;
+      background: #fbf6f0;
+      color: #1b1817;
       text-align: center;
       padding: 20px;
     }
     a {
-      color: #f3dc76;
+      color: #8f360c;
       font-weight: bold;
       text-decoration: none;
     }
   </style>
   <script>
-    function goToStore() {
-      if (!navigator.onLine) {
-        window.location.replace("./offline.html");
-        return;
-      }
-      try {
-        window.top.location.replace("https://shopillypk.incart.pk/");
-      } catch (e) {
-        window.location.replace("https://shopillypk.incart.pk/");
-      }
-    }
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").then(() => {
-        return navigator.serviceWorker.ready;
-      }).then(() => {
-        setTimeout(goToStore, 600);
-      }).catch(() => {
-        setTimeout(goToStore, 600);
-      });
-    } else {
-      setTimeout(goToStore, 300);
+    try {
+      window.top.location.replace("https://shopillypk.incart.pk/");
+    } catch (e) {
+      window.location.replace("https://shopillypk.incart.pk/");
     }
   </script>
 </head>
