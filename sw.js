@@ -1,10 +1,10 @@
-const CACHE_NAME = "shopilly-v1";
+const CACHE_NAME = "shopilly-v2";
 const OFFLINE_ASSETS = [
   "./",
   "./index.html",
   "./offline.html",
   "./manifest.json",
-  "./1796109814357~2.jpg",
+  "./offline.jpg",
   "./launchericon-512x512.png"
 ];
 
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
         cached ||
         fetch(event.request).catch(() => {
           if (event.request.destination === "image") {
-            return caches.match("./1796109814357~2.jpg");
+            return caches.match("./offline.jpg");
           }
         })
       );
