@@ -216,11 +216,18 @@
       background: #fff7f1;
     }
 
-    .cat-card img {
+    .cat-badge {
       width: 44px;
       height: 44px;
       border-radius: 8px;
-      object-fit: cover;
+      background: var(--soft-tan);
+      color: var(--rust);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      flex-shrink: 0;
     }
 
     .cat-card span {
@@ -252,20 +259,28 @@
 
     .card img {
       width: 100%;
-      height: 165px;
+      height: 175px;
       object-fit: cover;
       border-radius: 10px;
       background: #f3ece6;
+      cursor: pointer;
     }
 
     .prod-title {
       font-size: 14px;
       font-weight: bold;
       margin: 8px 0 4px;
+      cursor: pointer;
+    }
+
+    .prod-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .prod-price {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: bold;
       color: var(--rust);
       margin-bottom: 8px;
@@ -274,6 +289,7 @@
     .card-actions {
       display: flex;
       gap: 6px;
+      margin-bottom: 6px;
     }
 
     .btn-sm {
@@ -294,6 +310,18 @@
     .btn-light {
       background: var(--soft-tan);
       color: var(--ink);
+    }
+
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: var(--rust);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     /* Bag & Contact Views */
@@ -324,6 +352,34 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
+    }
+
+    .pill-light {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .contact-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .contact-meta {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
     }
 
     .bag-item {
@@ -399,7 +455,7 @@
       text-align: left;
     }
 
-    /* In-App Order Modal */
+    /* Modals */
     .modal-bg {
       display: none;
       position: fixed;
@@ -414,7 +470,9 @@
     .modal-box {
       background: #ffffff;
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
       border-radius: 14px;
       padding: 18px;
     }
@@ -448,6 +506,7 @@
       display: flex;
       gap: 10px;
       justify-content: flex-end;
+      margin-top: 10px;
     }
 
     .cancel-btn {
@@ -464,6 +523,40 @@
       margin-top: 10px;
       font-size: 13px;
       font-weight: bold;
+    }
+
+    .detail-gallery {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .detail-gallery img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f3ece6;
+      flex-shrink: 0;
+    }
+
+    .detail-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+      margin: 8px 0 12px;
+    }
+
+    .spec-list {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
     }
   </style>
 </head>
@@ -507,13 +600,18 @@
     </div>
 
     <div class="cat-row">
+      <button class="cat-card" id="cat-Fragrances" onclick="selectCategory('Fragrances')">
+        <div class="cat-badge">✨</div>
+        <span>Fragrances</span>
+      </button>
+
       <button class="cat-card" id="cat-Women's Unstitched" onclick="selectCategory('Women\'s Unstitched')">
-        <img src="https://via.placeholder.com/100x100?text=Suit" alt="Women's Unstitched" />
+        <div class="cat-badge">👗</div>
         <span>Women's Unstitched</span>
       </button>
 
       <button class="cat-card" id="cat-Electronic Accessories" onclick="selectCategory('Electronic Accessories')">
-        <img src="https://via.placeholder.com/100x100?text=Buds" alt="Electronic Accessories" />
+        <div class="cat-badge">🎧</div>
         <span>Electronic Accessories</span>
       </button>
     </div>
@@ -536,10 +634,19 @@
   <main class="container" id="view-contact" style="display:none;">
     <div class="contact-card">
       <h1>Contact us</h1>
-      <p>Questions about a product or your order? Message us on WhatsApp and we'll reply as quickly as we can.</p>
-      <a class="pill-rust" href="https://wa.me/923418097023" target="_blank">
-        💬 Message us on WhatsApp
-      </a>
+      <p>Questions about a product or your order? Message us on WhatsApp or email us and we'll reply as quickly as we can.</p>
+      <div class="contact-btns">
+        <a class="pill-rust" href="https://wa.me/923418097023" target="_blank">
+          💬 Message us on WhatsApp
+        </a>
+        <a class="pill-light" href="mailto:faraztrader09999@gmail.com">
+          ✉️ Email Us
+        </a>
+      </div>
+      <div class="contact-meta">
+        <div><strong>WhatsApp:</strong> +92 341 8097023</div>
+        <div><strong>Email:</strong> faraztrader09999@gmail.com</div>
+      </div>
     </div>
   </main>
 
@@ -557,10 +664,16 @@
 
       <div class="footer-title">TALK TO US</div>
       <div class="footer-links">
-        <a href="https://wa.me/923418097023" target="_blank">💬 WhatsApp</a>
+        <a href="https://wa.me/923418097023" target="_blank">💬 WhatsApp (+92 341 8097023)</a>
+        <a href="mailto:faraztrader09999@gmail.com">✉️ faraztrader09999@gmail.com</a>
       </div>
     </div>
   </footer>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal-box" id="detailContent"></div>
+  </div>
 
   <!-- IN-APP ORDER MODAL -->
   <div class="modal-bg" id="orderModal">
@@ -589,19 +702,36 @@
     const PRODUCTS = [
       {
         id: 1,
-        name: "Wireless Earbuds Pro",
-        price: "Rs. 1,899",
-        priceNum: 1899,
-        category: "Electronic Accessories",
-        img: "https://via.placeholder.com/300x220?text=Earbuds"
-      },
-      {
-        id: 2,
-        name: "Embroidered Festive Suit",
-        price: "Rs. 2,999",
-        priceNum: 2999,
-        category: "Women's Unstitched",
-        img: "https://via.placeholder.com/300x220?text=Unstitched+Suit"
+        name: "Zarar For Men 100ml Bay Leaf Perfume Long Lasting Gold Black",
+        price: "Rs. 5,750",
+        priceNum: 5750,
+        category: "Fragrances",
+        subtitle: "100ml • Bay Leaf Oil • Long Lasting",
+        img: "images/zarar-1.jpg",
+        gallery: [
+          "images/zarar-1.jpg",
+          "images/zarar-2.jpg",
+          "images/zarar-3.jpg"
+        ],
+        description:
+          "Upgrade your daily routine with Zarar for Men, the premium fragrance crafted for Pakistani men who demand style and lasting scent. Perfect for office wear, weddings, or casual outings, this unisex perfume delivers a bold bay leaf oil aroma that lingers all day without fading. Whether you're dressing for a formal event or a relaxed afternoon, this scent makes a statement that's both sophisticated and confident.\n\nMade with high-quality liquid formula, this 100 ml bottle is designed for durability and consistent performance. The elegant gold and black packaging reflects a modern, stylish aesthetic that complements any outfit. As a new arrival in Pakistan's fragrance market, it offers the best price without compromising on premium quality. The scent is long-lasting, ensuring you stay fresh from morning till evening, even in Pakistan's warm climate.",
+        highlights: [
+          "Premium Quality fragrance with bay leaf oil notes",
+          "Long Lasting Fragrance that stays fresh all day",
+          "Stylish gold and black packaging for a modern look",
+          "100 Ml bottle size for extended use",
+          "Unisex formula suitable for all men",
+          "Best price in Pakistan for premium performance"
+        ],
+        specs: {
+          Fragrance: "Bay Leaf Oil",
+          Material: "Liquid",
+          "Product Feature": "Long Lasting Fragrance",
+          "Gender Type": "Unisex",
+          "Package Includes": "1 x Perfume",
+          Quantity: "100 Ml",
+          Color: "Multicolor (Gold & Black)"
+        }
       }
     ];
 
@@ -648,5 +778,10 @@
       const grid = document.getElementById("productGrid");
 
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "All" || p.category ===
-    
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.subtitle && p.subtitle.toLowerCase().includes(q));
+        return matchCat && ma
