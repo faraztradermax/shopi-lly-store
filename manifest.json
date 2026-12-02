@@ -1,21 +1,39 @@
 {
-  "name": "Shopi-lly",
+  "name": "Shopi-lly - Pakistan's #1 Shopping App",
   "short_name": "Shopi-lly",
+  "description": "Shop fashion, beauty, mobile accessories, home & more on Pakistan's online marketplace. Cash on delivery, fast shipping.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fbf6f0",
-  "theme_color": "#8f360c",
+  "orientation": "portrait",
+  "theme_color": "#7a3418",
+  "background_color": "#e59a6c",
+  "lang": "en-PK",
+  "categories": [
+    "shopping",
+    "lifestyle",
+    "business"
+  ],
   "icons": [
     {
       "src": "launchericon-512x512.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "launchericon-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "Farazn_7",
+  "dir": "ltr"
 }
